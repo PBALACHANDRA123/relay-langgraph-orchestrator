@@ -1,6 +1,22 @@
-# Relay · Multi-Agent LangGraph Orchestrator
+# Relay · Traceable workflows with LangGraph
 
 [Run the console](https://relay-langgraph-orchestrator.pbalachandra002.workers.dev/) · [Health](https://relay-langgraph-orchestrator.pbalachandra002.workers.dev/health) · [Watch four workflows](https://pbalachandra123.github.io/clips/multi-agent-langgraph-orchest-rator.mp4)
+
+Run two tasks through a planner, one of four workers and a reviewer. Each result includes the path it took. Routing follows the supplied task type. Only the optional summarizer uses a language model.
+
+**[Try the sample without signing in](https://relay-langgraph-orchestrator.pbalachandra002.workers.dev/projects/relay)** · [Graph code](graph.mjs) · [Latest checks](https://github.com/PBALACHANDRA123/relay-langgraph-orchestrator/actions/workflows/ci.yml)
+
+1. Click **Run request**. The first task sums 2, 4 and 8. The second counts the three words in “route the work”.
+2. Follow each task through the six trace entries. Both results should be accepted.
+3. Replace the input with the example below. The source says nothing about a budget. The reviewer returns `accepted: false` and an empty evidence list.
+
+```json
+{"tasks":[{"kind":"evidence","query":"budget","text":"The release is ready."}]}
+```
+
+## Check the 14 public examples
+
+With Node 24, run `npm ci` and then `node --test catalog.test.mjs`. The tests exercise the [sample engines](hosting/services.mjs), compare their outputs with [checked-in fixtures](hosting/expected.json), and check that each source link points at the right function. The SQL sample uses in-memory SQLite. No account, API key or cloud database is required. The separate suites below exercise the HTTP handlers, storage and browser.
 
 ![The console after a preset workflow runs: two tasks accepted, each with its plan, worker and review path](docs/screenshots/console.png)
 
@@ -8,11 +24,11 @@
 
 ## Browser inference
 
-Select **AI summary · local model** and click **Run workflow**. The first run downloads Transformers.js and quantized [FLAN-T5 Small](https://huggingface.co/Xenova/flan-t5-small). Inference runs locally using WebAssembly. No provider key is required. Use short non-sensitive English samples. The browser limits each workflow to one summary of up to 1,200 characters.
+Open the [browser workspace](https://pbalachandra123.github.io/relay/), select **AI summary · local model** and click **Run workflow**. The first run downloads Transformers.js and quantized [FLAN-T5 Small](https://huggingface.co/Xenova/flan-t5-small). Inference runs locally using WebAssembly. No provider key is required. Use short non-sensitive English samples. The browser limits each workflow to one summary of up to 1,200 characters.
 
 Changed summaries require human review. Only a trimmed exact copy under the length limit passes automatically. This conservative rule cannot validate facts. In a Chromium run the model retained the owner but omitted the Friday deadline. Check the original before relying on any generated result. Other workflows run without model downloads.
 
-Rebuild with `npm ci && npm run build`, serve `dist` as static files and open `/relay/`. The hosted workflow server provides preset execution, and the browser app provides optional model inference. The original workers.dev deployment is separate and may run older code.
+Rebuild with `npm ci && npm run build`, serve `dist` as static files and open `/relay/`. The hosted workflow server provides preset execution, and the browser app provides optional model inference.
 
 Routes a task queue through a compiled LangGraph `StateGraph` and returns worker outputs plus review decisions. The public page includes a **no-key demo mode** (isolated preset workflows only). Private `/api/run` remains API-key protected.
 
@@ -48,8 +64,8 @@ flowchart LR
 - Private API remains protected: `POST /api/run` requires `Authorization: Bearer <API_KEY>` when configured/public mode.
 
 ```sh
-curl -sS https://balu-relay-langgraph.zestyburr128.chatgpt.site/api/demo/presets
-curl -sS -X POST https://balu-relay-langgraph.zestyburr128.chatgpt.site/api/demo/run \
+curl -sS https://relay-langgraph-orchestrator.pbalachandra002.workers.dev/api/demo/presets
+curl -sS -X POST https://relay-langgraph-orchestrator.pbalachandra002.workers.dev/api/demo/run \
   -H 'content-type: application/json' \
   -d '{"preset":"operations-handoff"}'
 ```

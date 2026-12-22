@@ -50,7 +50,12 @@ function load(){
  session(id);$("read").disabled=$("remove").disabled=false;
  $('title').textContent=item.title;
  $('summary').textContent=item.summary;
- $('repo').href='https://github.com/PBALACHANDRA123/'+item.repo;
+ // Keep the browser demo key stable when repositories move or merge.
+ const github='https://github.com/PBALACHANDRA123/';
+ $('repo').href=github+item.sourcePath;
+ $('projectFiles').hidden=!item.projectPath;
+ if(item.projectPath) $('projectFiles').href=github+item.projectPath;
+ else $('projectFiles').removeAttribute('href');
  $('demo').href='https://pbalachandra123.github.io/'+(id==='relay'?'relay/':id==='navigation'?'chennai/':'demos.html?project='+item.repo);
  $('path').textContent='/api/projects/'+id+'/run';
  input.value=JSON.stringify(item.sample,null,2);

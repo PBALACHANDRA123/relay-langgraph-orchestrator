@@ -1,0 +1,261 @@
+{
+  "fraudscape": {
+    "transactions": [
+      {
+        "score": 0,
+        "signals": []
+      },
+      {
+        "score": 0,
+        "signals": []
+      },
+      {
+        "score": 30,
+        "signals": [
+          "large_payment"
+        ]
+      },
+      {
+        "score": 90,
+        "signals": [
+          "large_payment",
+          "payment_burst",
+          "high_window_spend"
+        ]
+      }
+    ]
+  },
+  "navigation": {
+    "seconds": 80,
+    "route": [
+      "Station",
+      "Market",
+      "Campus"
+    ]
+  },
+  "messages": {
+    "keyword_match": true,
+    "alert_sent": false
+  },
+  "dab": [
+    {
+      "degrees": 0,
+      "normalized_power": 0.0
+    },
+    {
+      "degrees": 15,
+      "normalized_power": 0.305556
+    },
+    {
+      "degrees": 30,
+      "normalized_power": 0.555556
+    },
+    {
+      "degrees": 45,
+      "normalized_power": 0.75
+    },
+    {
+      "degrees": 60,
+      "normalized_power": 0.888889
+    },
+    {
+      "degrees": 75,
+      "normalized_power": 0.972222
+    },
+    {
+      "degrees": 90,
+      "normalized_power": 1.0
+    }
+  ],
+  "pcdoctor": {
+    "synthetic_baseline": true,
+    "unusual": false,
+    "decision_score": 0.2081
+  },
+  "localmind": {
+    "evidence": [
+      {
+        "source": "policy",
+        "passage": "Retention policy requires deletion after thirty days."
+      }
+    ]
+  },
+  "gpuflow": {
+    "fifo": {
+      "timeline": [
+        {
+          "job": "training",
+          "gpu": 1,
+          "start": 0,
+          "end": 8
+        },
+        {
+          "job": "evaluation",
+          "gpu": 0,
+          "start": 0,
+          "end": 3
+        },
+        {
+          "job": "export",
+          "gpu": 0,
+          "start": 3,
+          "end": 5
+        }
+      ],
+      "makespan": 8,
+      "mean_wait": 1.0
+    },
+    "shortest_first": {
+      "timeline": [
+        {
+          "job": "export",
+          "gpu": 0,
+          "start": 0,
+          "end": 2
+        },
+        {
+          "job": "evaluation",
+          "gpu": 1,
+          "start": 0,
+          "end": 3
+        },
+        {
+          "job": "training",
+          "gpu": 1,
+          "start": 3,
+          "end": 11
+        }
+      ],
+      "makespan": 11,
+      "mean_wait": 1.0
+    }
+  },
+  "churnguard": {
+    "confusion_matrix": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "predictions": [
+      {
+        "label": 1,
+        "probability": 0.666667
+      },
+      {
+        "label": 0,
+        "probability": 0.181818
+      }
+    ]
+  },
+  "docuextract": {
+    "invoice": "INV-201",
+    "date": "2026-12-10",
+    "currency": "INR",
+    "items": [
+      {
+        "name": "Cable",
+        "quantity": 2,
+        "unit_cents": 12050
+      }
+    ],
+    "total_cents": 24100
+  },
+  "audit": {
+    "events": [
+      {
+        "request_id": "r1",
+        "tool": "catalog.search",
+        "outcome": "ok",
+        "sha256": "7746234babecf0ead66e3ed1791c12383a548b5d5410749e5e2fec471c490d85"
+      }
+    ],
+    "head": "7746234babecf0ead66e3ed1791c12383a548b5d5410749e5e2fec471c490d85",
+    "verified": false
+  },
+  "relay": {
+    "results": [
+      {
+        "task": 1,
+        "accepted": true,
+        "result": 14
+      },
+      {
+        "task": 2,
+        "accepted": true,
+        "result": 3
+      }
+    ],
+    "trace": [
+      {
+        "task": 1,
+        "stage": "plan"
+      },
+      {
+        "task": 1,
+        "stage": "sum"
+      },
+      {
+        "task": 1,
+        "stage": "review"
+      },
+      {
+        "task": 2,
+        "stage": "plan"
+      },
+      {
+        "task": 2,
+        "stage": "words"
+      },
+      {
+        "task": 2,
+        "stage": "review"
+      }
+    ]
+  },
+  "sales": {
+    "query": "SELECT COALESCE(SUM(cents), 0) FROM sales WHERE region = ?",
+    "parameters": [
+      "south"
+    ],
+    "value": 9670,
+    "unit": "cents"
+  },
+  "knowledge": {
+    "evidence": [
+      {
+        "subject": "Battery",
+        "relation": "powers",
+        "target": "Inverter",
+        "source": "manual-1"
+      },
+      {
+        "subject": "Inverter",
+        "relation": "drives",
+        "target": "Motor",
+        "source": "manual-2"
+      }
+    ]
+  },
+  "usage": {
+    "requests": [
+      {
+        "id": "preview-1",
+        "accepted": true,
+        "charge_microunits": 190
+      },
+      {
+        "id": "preview-2",
+        "accepted": false,
+        "charge_microunits": 0
+      }
+    ],
+    "remaining_tokens": {
+      "sandbox": 50
+    }
+  }
+}
