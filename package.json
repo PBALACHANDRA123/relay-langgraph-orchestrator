@@ -20,7 +20,7 @@
   "license": "MIT",
   "type": "module",
   "dependencies": {
-    "@langchain/langgraph": "1.8.1"
+    "@langchain/langgraph": "1.8.2"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
